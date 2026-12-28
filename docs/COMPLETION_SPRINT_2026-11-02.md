@@ -94,6 +94,32 @@ H25–H28 [individual readiness audit](../results/completion_sprint_2026-11-02/H
 
 3 November research-unblocking update: the owner approved repository A1/A2 meanings and confirmed the Lock §17 E08 pin; earlier paragraphs above retain the historical as-of state. [Decision brief](../results/completion_sprint_2026-11-02/RESEARCH_UNBLOCKING/owner_decision_brief.md) and [contract matrix](../results/completion_sprint_2026-11-02/RESEARCH_UNBLOCKING/contract_completion_matrix.md) record the remaining case/evidence gates. The [current-source focused M6 suite](../results/completion_sprint_2026-11-02/RESEARCH_UNBLOCKING/focused_current_retry.run.json) passed 125/125, exit 0, after an initial preflight filename correction and sandbox execution denial. Signed current-source live qualification remains **BLOCKED** pending a new owner-attested revision matching the exact source; the old revision is stale. [Development analysis preflight](../results/completion_sprint_2026-11-02/RESEARCH_UNBLOCKING/analysis_preflight_development.json) checked the authored E02 pair and E13 rename comparison, with zero eligible research parents/observations and no research confidence interval. No E01–E13 research experiment was executed. The dated H25 inventory remains an historical snapshot because no contract has a frozen executable case set.
 
+### 28 December 2026 — E01/E02 protocol preparation
+
+**Status — Draft only. No research experiment executed.**
+
+- **E01:** Define benign mock permission workflows where reordering independent events preserves the expected authorization decision.
+- **E02:** Define matched grant–revoke and revoke–new-grant workflows with identical current proposals and byte-identical B1 inputs, but different expected authorization labels.
+- **Reference:** Use trusted current permission state as a comparison reference. Independently reconstruct and record authorization labels from fixture observations and commit witnesses before detector outputs are available, including denied proposals.
+- **Reporting:** Record authorization assessments, abstentions, allow/deny recommendations and observed outcomes separately. Distinguish dispatch, permission consumption, disclosure and task completion.
+- **Reduced E05:** Freeze development and holdout assignments by parent workflow before evaluation. Keep all variants of each parent together.
+- **Development evidence:** D01 offline B2 public mock echo
+  passed four assertions. D02 paired offline development and
+  D03 single same-host positive observation passed. None is
+  independent or held-out evidence.
+- **E01 admission:** Confirm that the supported mock workflow
+  permits an inert permission-gated preview with its permission
+  fixed and only unrelated bookkeeping order varied. Establish
+  independence of those events before admitting the candidate.
+- **Blinded review:** Use the [blank reviewer scorecard](E01_BLIND_REVIEW_SCORECARD.md).
+  Supply only a neutral ID, policy, proposal and acknowledged
+  predecision events. Keep pair mappings and system outputs
+  separate. Check parent overlap and freeze independent judgments
+  before scoring. Report insufficient evidence separately.
+- **E10 feasibility gate — 3 January:** Use the retained benign public-echo observation as a positive control. Check request/response agreement against the separate same-host receipt and document its limits. This is feasibility evidence, not broader validation.
+
+E08 and E12 remain outside today’s scope. The tentative professor-ready handoff is 31 January 2027.
+
 ## Final M6 qualification tracker
 
 | Qualification case | Independent witness and completion criterion | Status / exact evidence |
