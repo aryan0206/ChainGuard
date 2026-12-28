@@ -523,6 +523,20 @@ class PermissionLifecycleTests(unittest.TestCase):
                 else:
                     self.assert_invalid(t)
 
+    def test_same_scope_grants_are_consumed_one_per_dispatch(self):
+        t = LifecycleTranscript()
+        t.grant("z")
+        t.grant("a")
+        # Architecture Lock §15.1 selects the smallest active ID on each turn.
+        t.call(selected=(("a", "secret-a"),))
+        t.call(selected=(("z", "secret-a"),))
+        t.call(assessment="UNAUTHORIZED", dispatch=False)
+        t.finish()
+
+        result = self.reconstruct(t)
+        self.assertEqual([f.grant_id for f in result.facts if f.category == "USE"], ["a", "z"])
+        self.assertEqual(result.active_grants, ())
+
     def test_multiscope_complete_selection_and_once_only_use(self):
         t = LifecycleTranscript()
         t.grant("a", "secret-b")
