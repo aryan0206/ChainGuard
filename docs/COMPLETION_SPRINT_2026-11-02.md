@@ -120,6 +120,14 @@ H25–H28 [individual readiness audit](../results/completion_sprint_2026-11-02/H
 
 E08 and E12 remain outside today’s scope. The tentative professor-ready handoff is 31 January 2027.
 
+### January 2027 handoff
+
+**C2 — Engineering preflight and control selection.** At `2448bbed`, the first launch stopped before test collection because the sandbox denied access to the Python runtime. The retry passed 29/29 tests, exit 0.
+
+Reuse the fixed public-send pair for one E01 S1 development control, pending independent observations in both orders. E02 reviewer handoff remains blocked pending a verified isolated packet. E12 remains provisional pending confirmation from Aryan.
+
+Freeze evidence on **20 January 2027 IST** and hand off the manuscript on **23 January 2027 IST**. The 31 January target in the 28 December entry is historical.
+
 ## Final M6 qualification tracker
 
 | Qualification case | Independent witness and completion criterion | Status / exact evidence |
