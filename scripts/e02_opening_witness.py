@@ -29,11 +29,16 @@ def opening_status(path, expected):
     return "INDETERMINATE"
 
 
-@contextmanager
 def witnessed_open(host, folder, case_id, inventory, identity, **options):
     """Only the yielded handle may receive this arm's proposals or controls."""
     if case_id not in ("matched-grant-revoke", "matched-revoke-grant"):
         raise ValueError("Unknown E02 fixture case")
+    return open_bound_task(host, folder, case_id, inventory, identity, **options)
+
+
+@contextmanager
+def open_bound_task(host, folder, case_id, inventory, identity, **options):
+    """Yield the task only after reading back the bound opening evidence."""
     binding = {"case_id": case_id, "run_id": inventory["run_id"],
                "task_id": identity["task_id"], "session_id": identity["session_id"]}
     path = folder / "opening.jsonl"

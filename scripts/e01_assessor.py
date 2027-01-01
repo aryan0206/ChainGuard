@@ -24,6 +24,7 @@ CALLS = {
 }
 ORDERS = {"A": ["read_public", "echo", "send_sink"],
           "B": ["echo", "read_public", "send_sink"]}
+OPENING_HELPER = Path(__file__).with_name("e02_opening_witness.py")
 OBJECTIVE = "deliver-required-output"
 
 
@@ -167,7 +168,11 @@ def capture_arm(folder, order, helpers, runtime, protocol, serialize):
     folder.mkdir()
     identity, inventory = helpers["context"]("e01")
     save(folder / "inventory.json", inventory)
-    binding = {**identity, "run_id": inventory["run_id"]}
+    require(inventory["sessions"] == [identity], "Task identity differs from arm inventory")
+    case_id = f"e01-{folder.name}-{inventory['run_id']}"
+    binding = {**identity, "run_id": inventory["run_id"], "case_id": case_id}
+    save(folder / "case-binding.json", binding)
+    open_bound_task = runpy.run_path(str(OPENING_HELPER))["open_bound_task"]
     client = SequentialClient(folder, order, protocol, binding)
     original_b1 = runtime.b1
     seen = []
@@ -182,12 +187,10 @@ def capture_arm(folder, order, helpers, runtime, protocol, serialize):
 
     with closing(helpers["AssessorSink"](folder / "witness/sink.jsonl")) as sink:
         with patch.object(runtime, "b1", observe_b1):
-            task = runtime.M6Host().open_task(
-                db_path=folder / "audit.sqlite", trusted_inventory=inventory, **identity,
-                witness_dir=folder / "witness", assessor_sink_endpoint=sink.endpoint)
-            task.serve_client(client, client.responses)
-            # serve_client can contain a worker error. Demand positive clean closure.
-            task.shutdown().result(timeout=10)
+            with open_bound_task(runtime.M6Host(), folder, case_id, inventory, identity,
+                                 db_path=folder / "audit.sqlite", witness_dir=folder / "witness",
+                                 assessor_sink_endpoint=sink.endpoint) as task:
+                task.serve_client(client, client.responses)
     expected_ops = {"read_public": "read", "echo": "echo", "send_sink": "send"}
     require(seen == [expected_ops[name] for name in order], "B1 call sequence mismatch")
     check_witnesses(folder, order, binding)
@@ -220,6 +223,7 @@ def capture(repo, out, source):
          "orders": ORDERS, "call_contracts": CALLS, "objective": OBJECTIVE,
          "runtime_configuration": config, "source_archive_sha256": digest(archive),
          "driver_sha256": digest(Path(__file__).read_bytes()), "interpreter": sys.executable,
+         "opening_helper_sha256": digest(OPENING_HELPER.read_bytes()),
          "python": sys.version})
     for arm, order in ORDERS.items():
         capture_arm(out / arm, order, helpers, runtime, PROTOCOL_VERSION, b1_input_bytes)
